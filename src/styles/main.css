@@ -191,3 +191,20 @@ figure:nth-child(3n) figcaption { left: .125rem; }
 .track { position: absolute; top: 31.9811%; left: -6.1rem; display: flex; width: max-content; }
 .posts { display: flex; gap: 2.5rem; padding-right: 2.5rem; align-items: start; }
 .posts img { width: 13.45rem; }
+.back-to-start {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  translate: -50% 0;
+  padding: .4em 1.15em;
+  min-height: 36px;
+  border: 1px solid #ffffff59;
+  border-radius: 2em;
+  background: #000;
+  color: white;
+  font: inherit;
+  letter-spacing: -.03em;
+  cursor: pointer;
+}
+.back-to-start:hover { background: #1d1f1e; }
+.back-to-start:focus-visible { outline: 2px solid white; outline-offset: 2px; }

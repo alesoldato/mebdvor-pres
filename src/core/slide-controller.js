@@ -37,6 +37,7 @@ export function startPresentation(slides) {
     const incoming = slides[to]
     const direction = Math.sign(to - current)
     await incoming.ready()
+    const moveFocus = outgoing.root.contains(document.activeElement)
     outgoing.exit()
     outgoing.root.inert = true
     incoming.reset()
@@ -46,6 +47,10 @@ export function startPresentation(slides) {
       activate(outgoing, false)
       gsap.set([outgoing.root, incoming.root], { clearProps: 'transform' })
       outgoing.reset()
+      if (moveFocus) {
+        incoming.root.tabIndex = -1
+        incoming.root.focus({ preventScroll: true })
+      }
       transition = null
       settle()
     }
@@ -67,6 +72,8 @@ export function startPresentation(slides) {
       .to(incoming.root, { yPercent: 0 }, 0)
       .call(() => incoming.enter(false), [], motion.transition - incoming.lead)
   }
+
+  document.querySelector('.back-to-start').addEventListener('click', () => go(0))
 
   media.addEventListener('change', () => {
     if (!media.matches) return
