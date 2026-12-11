@@ -6,7 +6,8 @@
     <meta name="theme-color" content="#0e100f" />
     <title>Мебельный двор — презентация фирменного стиля</title>
     <link rel="icon" type="image/svg+xml" href="/assets/solid.svg" />
-    <link rel="preload" as="image" href="/assets/cover.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/cover.webp" media="(orientation: landscape)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/cover-portrait.webp" media="(orientation: portrait)" fetchpriority="high" />
     <link rel="preload" as="font" type="font/ttf" href="/fonts/Inter_28pt-Medium.ttf" crossorigin />
     <link rel="preload" as="font" type="font/ttf" href="/fonts/Inter_28pt-Regular.ttf" crossorigin />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -15,7 +16,10 @@
   <body>
     <main aria-label="Фирменный стиль компании «Мебельный двор»" aria-roledescription="Презентация">
       <section class="slide cover" aria-label="Обложка">
-        <img class="photo" src="/assets/cover.webp" fetchpriority="high" alt="" />
+        <picture>
+          <source media="(orientation: portrait)" srcset="/assets/cover-portrait.webp" />
+          <img class="photo" src="/assets/cover.webp" fetchpriority="high" alt="" />
+        </picture>
         <h1>
           <span><span>Презентация фирменного</span></span>
           <span><span>стиля для компании</span></span>
@@ -49,23 +53,23 @@
         <div class="versions">
           <figure>
             <div><img src="/assets/outline.svg" alt="" /><img src="/assets/wordmark.svg" alt="Мебельный двор" /></div>
-            <figcaption>Основная горизонтальная версия.<br />Используем в большинстве случаев.</figcaption>
+            <figcaption>Основная горизонтальная версия.<br /> Используем в большинстве случаев.</figcaption>
           </figure>
           <figure>
             <div><img src="/assets/outline.svg" alt="" /><img src="/assets/wordmark.svg" alt="Мебельный двор" /></div>
-            <figcaption>Дополнительная горизонтальная версия.<br />Используем там, где логотип располагается внизу</figcaption>
+            <figcaption>Дополнительная горизонтальная версия.<br /> Используем там, где логотип располагается внизу</figcaption>
           </figure>
           <figure>
             <div><img src="/assets/outline.svg" alt="" /><img src="/assets/vertical.svg" alt="Мебельный двор" /></div>
-            <figcaption>Вертикальная версия. Используем на<br />вертикальных носителях</figcaption>
+            <figcaption>Вертикальная версия. Используем на<br /> вертикальных носителях</figcaption>
           </figure>
           <figure>
             <div><img src="/assets/outline.svg" alt="Контурный знак" /></div>
-            <figcaption>Знак бренда. Используем на небольших носителях<br />и как декоративный элемент</figcaption>
+            <figcaption>Знак бренда. Используем на небольших носителях<br /> и как декоративный элемент</figcaption>
           </figure>
           <figure>
             <div><img src="/assets/solid.svg" alt="Знак с заливкой" /></div>
-            <figcaption>Знак со сплошной заливкой. Для маленьких<br />носителей и иконок.</figcaption>
+            <figcaption>Знак со сплошной заливкой. Для маленьких<br /> носителей и иконок.</figcaption>
           </figure>
           <figure>
             <div class="texture"><img src="/assets/marble.webp" alt="Мраморная текстура внутри знака" /></div>
@@ -91,12 +95,23 @@
       <section class="slide framed vehicle" aria-label="Наружная реклама">
         <div class="panel">
           <h2>Наружная реклама</h2>
-          <img class="photo" src="/assets/vehicle.webp" alt="Оформление грузовика компании" />
+          <picture>
+            <source media="(orientation: portrait)" srcset="/assets/vehicle-portrait.webp" />
+            <img class="photo" src="/assets/vehicle.webp" alt="Оформление грузовика компании" />
+          </picture>
+        </div>
+        <div class="panel vehicle-detail" aria-hidden="true">
+          <div class="photo"></div>
         </div>
       </section>
 
       <section class="slide framed office" aria-label="Логотип в офисе">
-        <div class="panel"><img class="photo" src="/assets/office.webp" alt="Знак компании на стене офиса" /></div>
+        <div class="panel">
+          <picture>
+            <source media="(orientation: portrait)" srcset="/assets/office-portrait.webp" />
+            <img class="photo" src="/assets/office.webp" alt="Знак компании на стене офиса" />
+          </picture>
+        </div>
         <h2>Логотип в офисе</h2>
       </section>
 

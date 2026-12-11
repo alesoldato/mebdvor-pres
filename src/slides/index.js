@@ -15,13 +15,13 @@ function zoom(timeline, image) {
 function artwork(root) {
   const timeline = entrance()
   const select = gsap.utils.selector(root)
-  const [photo] = select('.photo')
+  const photos = select('.photo')
   if (root.matches('.website')) {
-    timeline.from([photo, ...select('.phone')], {
+    timeline.from([...photos, ...select('.phone')], {
       opacity: 0, duration: m.fade, stagger: m.rightDelay,
     })
-  } else if (photo) {
-    zoom(timeline, photo)
+  } else if (photos.length) {
+    zoom(timeline, photos)
   }
 
   if (root.matches('.cover')) {
@@ -45,10 +45,9 @@ function logoSlide(root) {
   const select = gsap.utils.selector(root)
   const [stage] = select('.logo-stage')
   const logo = createLogo(stage)
-  // The final Figma logo is optically centered at x = 494.1 on a 1920-wide frame.
+  // CSS maps the same progress onto the active axis, including mid-animation rotation.
   const split = entrance()
-    .to(stage, { xPercent: -24.265625, duration: m.split, ease: m.transitionEase }, m.logoHold)
-    .from(select('.idea'), { xPercent: 100, duration: m.split, ease: m.transitionEase }, '<')
+    .to(root, { '--split': 1, duration: m.split, ease: m.transitionEase }, m.logoHold)
     .from(select('.idea h3, .formula > *, .idea p'), {
       opacity: 0, y: m.rise, stagger: m.ideaStagger,
     }, m.logoHold + m.ideaDelay)
