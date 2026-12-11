@@ -256,7 +256,12 @@ figure:nth-child(3n) figcaption { left: .125rem; }
     top: calc(32% - 1.65em);
     left: var(--inset);
   }
-  .concept { font-size: 12.5vw; bottom: 7dvh; right: var(--inset); }
+  .concept {
+    font-size: 12.5vw;
+    bottom: 7dvh;
+    left: var(--inset);
+    right: auto;
+  }
   .concept span { opacity: .46; }
 
   .logo-stage { transform: translateY(calc(-25% * var(--split))); }

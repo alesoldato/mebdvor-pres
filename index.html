@@ -80,7 +80,21 @@
 
       <section class="slide framed cards" aria-label="Визитки">
         <div class="panel dark">
-          <img class="photo" src="/assets/cards.webp" alt="Фирменные визитки трёх цветов" />
+          <picture>
+            <source
+              media="(max-width: 440px) and (max-height: 960px), (max-width: 880px) and (max-height: 480px)"
+              srcset="/assets/cards-420.webp 1x, /assets/cards-780.webp 2x, /assets/cards-1280.webp 3x"
+            />
+            <img
+              class="photo"
+              src="/assets/cards-1764.webp"
+              srcset="/assets/cards-420.webp 420w, /assets/cards-780.webp 780w,
+                      /assets/cards-1024.webp 1024w, /assets/cards-1280.webp 1280w,
+                      /assets/cards-1764.webp 1764w"
+              sizes="(orientation: portrait) max(98vw, 44dvh), max(50vw, 88dvh)"
+              alt="Фирменные визитки трёх цветов"
+            />
+          </picture>
           <h2>Визитки</h2>
         </div>
         <div class="panel grey">
