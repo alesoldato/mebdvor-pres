@@ -9,7 +9,7 @@ function entrance() {
 function zoom(timeline, image) {
   timeline
     .from(image, { opacity: 0, duration: m.fade }, 0)
-    .from(image, { scale: m.scale, duration: m.zoom }, 0)
+    .from(image, { scale: m.scale, duration: m.zoom, ease: m.zoomEase }, 0)
 }
 
 function artwork(root) {
@@ -18,7 +18,7 @@ function artwork(root) {
   const [photo] = select('.photo')
   if (root.matches('.website')) {
     timeline.from([photo, ...select('.phone')], {
-      opacity: 0, duration: m.fade, stagger: m.phoneDelay,
+      opacity: 0, duration: m.fade, stagger: m.rightDelay,
     })
   } else if (photo) {
     zoom(timeline, photo)
@@ -29,11 +29,14 @@ function artwork(root) {
       .from(select('h1 > span > span'), { yPercent: 110, stagger: m.stagger }, m.headingDelay)
       .from(select('.concept'), { opacity: 0, y: m.rise }, m.conceptDelay)
   } else if (root.matches('.variants')) {
-    timeline.from(select('figure'), { opacity: 0, y: m.rise, stagger: m.stagger })
+    timeline.from(select('figure'), {
+      opacity: 0, y: m.rise, duration: m.variantDuration,
+      stagger: m.variantStagger, ease: 'power2.out',
+    })
   } else if (root.matches('.cards')) {
     timeline.from(select('.stationery img'), {
       opacity: 0, y: m.rise, stagger: m.stagger,
-    }, m.stagger)
+    }, m.rightDelay)
   }
   return timeline
 }
@@ -122,6 +125,8 @@ export function createSlide(root) {
   const images = Array.from(root.querySelectorAll('img'))
   return {
     root,
+    // Let the photo fade in over the final part of the slide transition.
+    lead: root.querySelector('.photo') ? m.photoLead : 0,
     ...animation,
     ready: () => Promise.allSettled(images.map(image => image.decode())),
   }

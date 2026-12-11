@@ -1,7 +1,7 @@
 import { gsap } from 'gsap'
 import { motion } from './motion-config'
 
-const gestures = { quiet: 180, threshold: 40, swipe: 48 }
+const gestures = { quiet: 160, threshold: 28, swipe: 48 }
 
 export function startPresentation(slides) {
   const media = matchMedia('(prefers-reduced-motion: reduce)')
@@ -65,9 +65,7 @@ export function startPresentation(slides) {
     })
       .to(outgoing.root, { yPercent: -direction * 100 }, 0)
       .to(incoming.root, { yPercent: 0 }, 0)
-      // Let photos start to develop during the slide. Give the logo a full
-      // uninterrupted run only after the stage is completely on screen.
-      .call(() => incoming.enter(false), [], incoming.root.matches('.logo') ? motion.transition : 0)
+      .call(() => incoming.enter(false), [], motion.transition - incoming.lead)
   }
 
   media.addEventListener('change', () => {
@@ -80,24 +78,30 @@ export function startPresentation(slides) {
 
   let lastWheel = -Infinity
   let distance = 0
-  let consumed = false
+  let consumedDirection = 0
   window.addEventListener('wheel', event => {
     if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return
     event.preventDefault()
     const delta = event.deltaY * [1, 16, innerHeight][event.deltaMode]
-    if (event.timeStamp - lastWheel > gestures.quiet) {
+    const direction = Math.sign(delta)
+    if (!locked && event.timeStamp - lastWheel > gestures.quiet) {
       distance = 0
-      consumed = false
+      consumedDirection = 0
     }
     lastWheel = event.timeStamp
-    // Keep consuming the momentum tail even after the transition has finished.
-    if (locked) consumed = true
-    if (consumed) return
-    if (Math.sign(distance) !== Math.sign(delta)) distance = 0
+    // Suppress only the tail of the gesture that caused the transition.
+    // A deliberate reversal can reach the threshold without a quiet interval.
+    if (locked) consumedDirection ||= direction
+    if (locked || direction === consumedDirection) {
+      distance = 0
+      return
+    }
+    if (Math.sign(distance) !== direction) distance = 0
     distance += delta
     if (Math.abs(distance) < gestures.threshold) return
-    consumed = true
-    go(current + Math.sign(distance))
+    distance = 0
+    consumedDirection = direction
+    go(current + direction)
   }, { passive: false })
 
   window.addEventListener('keydown', event => {
